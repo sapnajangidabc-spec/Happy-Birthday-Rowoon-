@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 🎉</title><style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  overflow-x: hidden;
+  text-align: center;
+  color: white;
+}
+
+h1 { font-size: 3em; margin-top: 60px; }
+p { font-size: 1.3em; }
+
+.button {
+  margin-top: 25px;
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  background: white;
+  color: #ff4d6d;
+  cursor: pointer;
+}
+
+#surprise { display: none; margin-top: 30px; }
+#typed { font-size: 1.3em; margin-top: 20px; max-width: 700px; margin-left:auto; margin-right:auto; }
+
+/* Balloons */
+.balloons {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -120px;
+  width: 40px;
+  height: 50px;
+  border-radius: 50%;
+  animation: float 8s infinite ease-in;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Cake */
+.cake {
+  font-size: 80px;
+  cursor: pointer;
+  margin-top: 30px;
+}
+
+.hidden {
+  margin-top: 20px;
+  opacity: 0;
+  transition: 1s;
+  font-size: 1.2em;
+}
+
+.quiz {
+  display:none;
+  margin-top:30px;
+}
+
+.quiz button {
+  margin:10px;
+  padding:10px 20px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+</style></head><body><div class="balloons" id="balloons"></div><h1>🎉 Happy Birthday Grandpa 🎉</h1>
+<p>For my favorite person 💖</p><button class="button" onclick="showSurprise()">Open Your Surprise 🎁</button>
+
+<div id="surprise">
+  <div id="typed"></div>  <div class="cake" onclick="cutCake()">🎂</div>
+  <p>(Tap the cake 🎂)</p>  <div class="quiz" id="quiz">
+    <h3>😆 Memory Quiz</h3>
+    <p>Who is more annoying?</p>
+    <button onclick="answer('correct')">You 😌</button>
+    <button onclick="answer('wrong')">Me 😇</button><p id="quizResult"></p>
+
+  </div>  <div class="hidden" id="finalLine">😏 You’re stuck with me forever ❤️</div>
+</div><audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio><audio id="popSound">
+  <source src="https://www.soundjay.com/misc/sounds/party-horn-01.mp3" type="audio/mp3">
+</audio><script>
+
+// Balloons
+const colors = ['#ff4d6d','#ffbe0b','#8338ec','#3a86ff','#ff006e'];
+const container = document.getElementById('balloons');
+for (let i = 0; i < 30; i++) {
+  let b = document.createElement('div');
+  b.className = 'balloon';
+  b.style.left = Math.random() * 100 + '%';
+  b.style.background = colors[Math.floor(Math.random()*colors.length)];
+  b.style.animationDuration = (5 + Math.random()*5) + 's';
+  container.appendChild(b);
+}
+
+// Long Letter
+const message = "Grandpa… 💕\n\nI don’t even know where to start… but I just want to say thank you for being in my life 🥺💖\n\nYou’re not just my best friend… you’re the person who understands me even when I don’t say anything. The one who makes me laugh when I’m low, and somehow turns my worst moods into something lighter 💫\n\nYou annoy me, tease me, and sometimes act like a complete idiot 😆… but honestly, that’s what makes you YOU… and I wouldn’t change that for anything ❤️\n\nYou’ve been there in ways you probably don’t even realize… and I really appreciate you more than I ever say 🥺\n\nI’m really lucky to have you… like genuinely lucky 💖\n\nI still remember that day when we talked for the first time… 😃
+
+I literally called you “mouse” because you looked so irritating at that moment 😂… and look at us now. From that same person, you slowly became my “Grandpa” — my constant support system 💕
+
+It’s funny how just a few minutes of talking turned into something so special… and somehow, you became my favorite person without even trying 🥺💖
+
+So today, on your birthday… I just want you to smile, be happy, and remember that someone out there cares about you a lot 😌✨";
+
+let i = 0;
+
+function typeEffect() {
+  if (i < message.length) {
+    document.getElementById('typed').innerHTML += message.charAt(i) === '\n' ? '<br>' : message.charAt(i);
+    i++;
+    setTimeout(typeEffect, 30);
+  } else {
+    document.getElementById('finalLine').style.opacity = 1;
+    document.getElementById('quiz').style.display = 'block';
+  }
+}
+
+function showSurprise() {
+  document.getElementById('surprise').style.display = 'block';
+  document.getElementById('music').play();
+  typeEffect();
+}
+
+function cutCake() {
+  document.getElementById('popSound').play();
+  launchConfetti();
+}
+
+function launchConfetti() {
+  for (let i = 0; i < 120; i++) {
+    let conf = document.createElement('div');
+    conf.style.position = 'fixed';
+    conf.style.width = '10px';
+    conf.style.height = '10px';
+    conf.style.background = colors[Math.floor(Math.random()*colors.length)];
+    conf.style.left = Math.random()*100 + 'vw';
+    conf.style.top = '-10px';
+    conf.style.transition = 'top 3s linear';
+    document.body.appendChild(conf);
+
+    setTimeout(()=>{ conf.style.top = '100vh'; },10);
+    setTimeout(()=>{ conf.remove(); },3000);
+  }
+}
+
+function answer(type) {
+  const result = document.getElementById('quizResult');
+  if(type==='correct'){
+    result.innerHTML = "😂 Obviously you! I knew you'd accept it";
+  } else {
+    result.innerHTML = "😏 Liar! We both know the truth";
+  }
+}
+
+</script></body>
+</html>
